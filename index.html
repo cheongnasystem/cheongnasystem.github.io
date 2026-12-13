@@ -37,6 +37,11 @@
   "@type": "Locksmith",
   "@id": "https://cheongnasystem.github.io/#locksmith",
   "url": "https://cheongnasystem.github.io/",
+  "sameAs": [
+    "https://map.naver.com/p/entry/place/2037816126",
+    "https://maps.google.com/?cid=9804600435725936584",
+    "https://place.map.kakao.com/2095081632"
+  ],
   "name": "청라시스템",
   "alternateName": "청라시스템 열쇠전문",
   "description": "청라시스템은 인천 전 지역(서해구·청라·연희·가좌·루원, 부평, 계양, 영종구, 제물포구, 미추홀구, 연수구, 남동구 등)과 경기 김포시(한강신도시 등)까지 24시간 긴급 출장·당일 시공하는 열쇠·도어락 전문업체입니다. 디지털 도어락 교체, 푸시풀 도어락, 주키·보조키·무타공 도어락, 자동문 번호키·출입통제, 월패드 문열림 연동, 현관 레바·문고리·터닝도어 수리를 합니다.",
@@ -583,6 +588,29 @@
   .cases-more .btn{padding:12px 22px}
   .cases-more b{color:var(--ink);font-weight:800}
 
+  /* reviews */
+  .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .review-card{background:#fff;border:1px solid #e4e9f1;border-radius:var(--radius);padding:26px 24px 24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 12px 30px -24px rgba(11,20,36,.5)}
+  .review-card.is-lead{border-color:rgba(216,174,85,.6);box-shadow:0 18px 40px -26px rgba(178,135,47,.85)}
+  .review-head{display:flex;align-items:center;gap:12px}
+  .review-logo{width:38px;height:38px;flex:0 0 auto;border-radius:11px;display:grid;place-items:center;font-weight:900;font-size:1rem;letter-spacing:-.02em}
+  .review-logo.naver{background:#03c75a;color:#fff}
+  .review-logo.google{background:#fff;border:1px solid #dfe4ed;color:#4285f4}
+  .review-logo.kakao{background:#fee500;color:#3c1e1e}
+  .review-head h3{font-size:1rem}
+  .review-head p{font-size:.8rem;color:var(--muted);font-weight:600;margin-top:2px}
+  .review-score{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px}
+  .review-score b{font-size:1.9rem;line-height:1;letter-spacing:-.03em;color:var(--ink)}
+  .review-score .stars{color:#e0a92b;font-size:1rem;letter-spacing:.06em}
+  .review-score span{font-size:.86rem;font-weight:700;color:var(--muted)}
+  .review-state{font-size:.9rem;color:var(--muted);flex:1}
+  .review-state.none{display:flex;align-items:flex-start;gap:8px}
+  .review-state.none::before{content:"";width:7px;height:7px;margin-top:.45em;border-radius:50%;background:#c3ccda;flex:0 0 auto}
+  .review-card .btn{width:100%;padding:12px 16px;font-size:.92rem}
+  .review-note{margin-top:24px;background:#fff;border:1px solid #e4e9f1;border-left:3px solid var(--gold);border-radius:12px;padding:20px 22px}
+  .review-note b{display:block;font-size:.92rem;color:var(--ink);margin-bottom:6px}
+  .review-note p{font-size:.9rem;color:var(--muted)}
+
   /* process */
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:step}
   .step{position:relative;background:#fff;border:1px solid #e4e9f1;border-radius:var(--radius);padding:26px 22px}
@@ -686,6 +714,7 @@
     .facts,.price-wrap,.area-wrap,.contact-grid{grid-template-columns:1fr}
     .cards,.gallery{grid-template-columns:repeat(2,1fr)}
     .case-grid{grid-template-columns:repeat(3,1fr)}
+    .review-grid{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
     .steps{grid-template-columns:repeat(2,1fr)}
     .blog-grid{grid-template-columns:1fr}
     .trust ul{grid-template-columns:repeat(2,1fr)}
@@ -709,6 +738,7 @@
     .blog-col{padding:22px 18px 16px}
     .gallery{grid-template-columns:repeat(2,1fr);gap:10px}
     .case-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    .review-grid{grid-template-columns:1fr}
     figcaption{padding:10px 12px;font-size:.78rem;flex-direction:column;align-items:flex-start;gap:2px}
     .steps{gap:12px}
     .trust li{border-right:0;border-bottom:1px solid #eaedf3}
@@ -760,6 +790,7 @@
       <a href="#services">시공 분야</a>
       <a href="#price">가격</a>
       <a href="#cases">시공사례</a>
+      <a href="#reviews">고객 후기</a>
       <a href="#faq">자주 묻는 질문</a>
       <a href="#contact">오시는 길</a>
     </nav>
@@ -1082,6 +1113,61 @@
     </div>
   </section>
 
+  <!-- REVIEWS -->
+  <section id="reviews" class="alt" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Reviews</span>
+        <h2 id="reviews-title">고객 리뷰 · 후기 남기기</h2>
+        <p>시공받으신 고객님이 지도에 남겨 주신 평점과 후기는 청라시스템을 처음 찾는 손님에게 가장 큰 도움이 됩니다. 지도별 리뷰 현황을 확인하고, 이용하신 지도에 후기를 남겨 주세요.</p>
+      </div>
+      <div class="review-grid">
+        <article class="review-card">
+          <div class="review-head">
+            <span class="review-logo naver" aria-hidden="true">N</span>
+            <div>
+              <h3>네이버 플레이스</h3>
+              <p>네이버 지도 · 방문자 리뷰</p>
+            </div>
+          </div>
+          <p class="review-state none">아직 등록된 리뷰가 없습니다.</p>
+          <a class="btn btn-navy" href="https://map.naver.com/p/entry/place/2037816126" target="_blank" rel="noopener noreferrer">네이버 지도에서 보기</a>
+        </article>
+        <article class="review-card is-lead">
+          <div class="review-head">
+            <span class="review-logo google" aria-hidden="true">G</span>
+            <div>
+              <h3>구글 지도</h3>
+              <p>24시출장열쇠전문 청라시스템</p>
+            </div>
+          </div>
+          <div class="review-score">
+            <b>5.0</b>
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <span>리뷰 1건</span>
+          </div>
+          <p class="review-state">현재 등록된 리뷰는 별점 5.0 후기 1건으로, 글 내용 없이 별점만 남겨져 있습니다. 시공받으신 고객님의 첫 글 후기를 기다립니다.</p>
+          <a class="btn btn-gold" href="https://search.google.com/local/writereview?placeid=ChIJc5d6_xh-ezURyKcVOCbwEIg" target="_blank" rel="noopener noreferrer">구글 지도에 리뷰 남기기</a>
+        </article>
+        <article class="review-card">
+          <div class="review-head">
+            <span class="review-logo kakao" aria-hidden="true">K</span>
+            <div>
+              <h3>카카오맵</h3>
+              <p>카카오맵 · 방문 후기</p>
+            </div>
+          </div>
+          <p class="review-state none">아직 등록된 후기가 없습니다.</p>
+          <a class="btn btn-navy" href="https://place.map.kakao.com/2095081632" target="_blank" rel="noopener noreferrer">카카오맵에 후기 남기기</a>
+        </article>
+      </div>
+      <div class="review-note">
+        <b>실제 시공 고객님의 후기만 받습니다</b>
+        <p>청라시스템은 실제로 시공한 고객님의 후기만 받습니다. 시공받으신 고객님은 이용하신 지도에 짧은 후기 한 줄을 남겨 주세요. 지도에 쌓인 평점과 후기는 청라시스템을 처음 찾는 손님이 안심하고 연락하는 데 가장 큰 도움이 됩니다.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- PROCESS -->
   <section id="process" aria-labelledby="process-title">
     <div class="wrap">
@@ -1252,6 +1338,7 @@
         <a href="#price">가격</a>
         <a href="#gallery">시공 사진</a>
         <a href="#cases">시공사례</a>
+        <a href="#reviews">고객 후기</a>
         <a href="#faq">자주 묻는 질문</a>
         <a href="#contact">연락처</a>
       </nav>
