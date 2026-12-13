@@ -142,6 +142,7 @@ def clean_title(title: str) -> str:
     t = html.unescape(title).replace("\u200b", "").replace("\ufeff", "")
     t = re.sub(r"^\[[^\]]{1,30}\]\s*", "", t)          # [청라열쇠/청라도어락] 머리표
     t = re.sub(r"0\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4}", "", t)  # 연락처
+    t = re.sub(r"^\S*열쇠집\s*", "", t)          # "○○열쇠집" 같은 블로그 닉네임
     t = re.sub(r"\s*(후기|시공기|작업기|이야기)$", "", t.strip())
     t = re.sub(r"\s+", " ", t).strip(" -·|")
     return t[:80]
@@ -190,13 +191,18 @@ def guess_place(text: str) -> str:
     return ""
 
 
+BOILER = re.compile(
+    r"(안녕하세요|출장 ?시공이 가능|출장 ?가능합니다|지정점|경력|연락 주시|전화로 먼저|상담하실 때|"
+    r"사진 한 장|사진을 보내|문의는|감사합니다|블로그|이웃|구독|#\w+|아래 안내 이미지)"
+)
+
+
 def clean_summary(paras: list[str], title: str) -> str:
-    banned = re.compile(r"(안녕하세요|문의는|연락 주시|감사합니다|블로그|이웃|구독|#\w+)")
     pick = []
     for p in paras:
-        if len(p) < 40 or banned.search(p):
+        if len(p) < 30 or (BOILER.search(p) and len(p) < 120):
             continue
-        if p.startswith("#"):
+        if p.startswith("#") or p.startswith("​"):
             continue
         pick.append(p)
         if len(" ".join(pick)) > 150:
@@ -289,7 +295,9 @@ def main() -> int:
             print(f"[건너뜀] 금지어 포함: {p['id']}", file=sys.stderr)
             continue
         title = clean_title(p["title"])
-        region, zone = guess_zone(p["title"] + " " + body)
+        region, zone = guess_zone(p["title"])
+        if region == "인천":
+            region, zone = guess_zone(body)
         saved = save_image(p["id"], images)
         if not saved:
             print(f"[건너뜀] 대표 사진 없음: {p['id']}", file=sys.stderr)
@@ -302,8 +310,8 @@ def main() -> int:
             "title": title,
             "region": region,
             "zone": zone,
-            "place": guess_place(p["title"] + " " + " ".join(paras[:3])),
-            "work": guess_work(p["title"] + " " + body[:1500]),
+            "place": guess_place(p["title"] + " " + " ".join(paras[:4])),
+            "work": guess_work(p["title"] + " " + ("" if guess_work(p["title"]) != "도어락 교체" else body[:1200])),
             "product": guess_product(p["title"] + " " + body[:2500]),
             "summary": clean_summary(paras, title),
             "image": image,
