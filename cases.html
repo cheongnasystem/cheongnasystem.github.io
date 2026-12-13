@@ -2291,9 +2291,6 @@
   .case .product{margin-top:auto;padding-top:10px;border-top:1px dashed #e6eaf1;font-size:.82rem;font-weight:800;color:#1f4fa8}
   .empty{display:none;text-align:center;color:var(--muted);padding:60px 0;font-weight:700}
 
-  .pager{display:flex;justify-content:center;padding:10px 0 50px}
-  .pager button{font-family:inherit;font-weight:800;background:var(--navy);color:#fff;border:0;border-radius:12px;padding:14px 26px;font-size:.95rem;cursor:pointer}
-  .pager button:hover{background:#16233a}
 
   .cta{background:linear-gradient(160deg,#0b1424,#132139 60%,#0b1424);color:#fff;padding:64px 0}
   .cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
@@ -2380,7 +2377,7 @@
       <div class="stats">
         <div class="stat"><b>128건</b><span>최근 1년 시공사례</span></div>
         <div class="stat"><b>7개 권역</b><span>인천 전 지역 · 김포 · 강화</span></div>
-        <div class="stat"><b>2025년 12월 ~ 2026년 12월</b><span>기록 기간</span></div>
+        <div class="stat"><b>1년</b><span>2025.12 ~ 2026.12 시공 기록</span></div>
         <div class="stat"><b>24시간</b><span>출장 · 당일 시공</span></div>
       </div>
 <!-- CASES_STATS_END -->
@@ -3615,7 +3612,6 @@
       </section>
 <!-- CASES_LIST_END -->
     <p class="empty" id="empty">선택한 조건에 맞는 시공사례가 없습니다.</p>
-    <div class="pager" id="pager"><button type="button" id="more">시공사례 더 보기</button></div>
   </div>
 </main>
 
@@ -3670,43 +3666,30 @@
 
 <script>
 (function(){
-  var PT = 24;                       // 처음 보여줄 카드 수
   var cards = Array.prototype.slice.call(document.querySelectorAll('.case'));
   var months = Array.prototype.slice.call(document.querySelectorAll('.month'));
-  var shown = PT;
   var zone = '전체', work = '전체';
-  var more = document.getElementById('more');
-  var pager = document.getElementById('pager');
   var empty = document.getElementById('empty');
 
-  function apply(){
-    cards.forEach(function(c){
-      c.dataset.match = ((zone === '전체' || c.dataset.zone === zone) &&
-                         (work === '전체' || c.dataset.work === work)) ? '1' : '0';
-    });
-    render();
-  }
   function render(){
-    // 조건에 맞는 카드만 앞에서부터 shown 개까지 보여준다
-    var count = 0, matched = 0;
+    var matched = 0;
     cards.forEach(function(c){
-      var ok = c.dataset.match === '1';
+      var ok = (zone === '전체' || c.dataset.zone === zone) &&
+               (work === '전체' || c.dataset.work === work);
+      c.style.display = ok ? '' : 'none';
       if (ok) matched++;
-      var vis = ok && count < shown;
-      if (vis) count++;
-      c.style.display = vis ? '' : 'none';
     });
     months.forEach(function(m){
       var n = Array.prototype.filter.call(m.querySelectorAll('.case'), function(c){
         return c.style.display !== 'none';
       }).length;
-      if (n) { m.style.display = ''; var c = m.querySelector('.month-head span'); if (c) c.textContent = n + '건'; }
-      else m.style.display = 'none';
+      m.style.display = n ? '' : 'none';
+      var cnt = m.querySelector('.month-head span');
+      if (cnt) cnt.textContent = n + '건';
     });
     empty.style.display = matched ? 'none' : 'block';
-    pager.style.display = matched > shown ? 'flex' : 'none';
-    if (more) more.textContent = '시공사례 더 보기 (' + Math.max(matched - shown, 0) + ')';
   }
+
   document.querySelectorAll('.fchip').forEach(function(b){
     b.addEventListener('click', function(){
       var row = b.dataset.row;
@@ -3714,26 +3697,22 @@
         x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
       });
       if (row === 'zone') zone = b.dataset.value; else work = b.dataset.value;
-      shown = PT;
-      apply();
+      render();
     });
   });
-  if (more) more.addEventListener('click', function(){ shown += PT * 2; render(); });
 
-  // 카드를 눌러 들어온 경우(#case-...) 해당 카드가 보이도록
+  // 다른 페이지에서 cases.html#case-... 로 들어온 경우 그 카드로 이동
   function openHash(){
     var h = location.hash;
     if (!h || h.indexOf('#case-') !== 0) return;
     var el = document.getElementById(h.slice(1));
     if (!el) return;
-    var idx = cards.indexOf(el);
-    if (idx < 0) { el.scrollIntoView({block:'center'}); return; }
-    shown = Math.max(shown, idx + 1);
-    render();
     el.scrollIntoView({block:'center'});
+    el.style.transition = 'box-shadow .3s';
   }
-  apply(); openHash();
-  window.addEventListener('hashchange', function(){ openHash(); });
+  render();
+  openHash();
+  window.addEventListener('hashchange', openHash);
 
   // 사진 크게 보기
   var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lightbox-img');

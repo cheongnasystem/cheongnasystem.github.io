@@ -98,12 +98,12 @@ def render_list(cases: list[dict]) -> str:
 def render_stats(cases: list[dict]) -> str:
     zones = len({c["zone"] for c in cases})
     first, last = cases[-1]["date"], cases[0]["date"]
-    span = f"{first[:4]}년 {int(first[5:7])}월 ~ {last[:4]}년 {int(last[5:7])}월"
+    span = f"{first[:4]}.{first[5:7]} ~ {last[:4]}.{last[5:7]}"
     return (
         f'      <div class="stats">\n'
         f'        <div class="stat"><b>{len(cases)}건</b><span>최근 1년 시공사례</span></div>\n'
         f'        <div class="stat"><b>{zones}개 권역</b><span>인천 전 지역 · 김포 · 강화</span></div>\n'
-        f'        <div class="stat"><b>{esc(span)}</b><span>기록 기간</span></div>\n'
+        f'        <div class="stat"><b>1년</b><span>{esc(span)} 시공 기록</span></div>\n'
         f'        <div class="stat"><b>24시간</b><span>출장 · 당일 시공</span></div>\n'
         f'      </div>'
     )
