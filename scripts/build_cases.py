@@ -29,8 +29,8 @@ CASES = ROOT / "cases.html"
 FORBIDDEN = ("010-6783-3224", "010-4231-6141", "010-4231-6411", "나현민", "198-18-00087", "blog.naver.com")
 RECENT = 8
 
-ZONE_ORDER = ["청라·루원", "연희·가좌·석남", "부평·계양", "검단·김포·강화", "영종·중구",
-              "동구·미추홀·연수·남동", "그 외 인천"]
+ZONE_ORDER = ["청라·루원", "연희·가좌·석남", "부평·계양", "검단·김포·강화", "영종",
+              "제물포·미추홀·연수·남동", "그 외 인천"]
 WORK_ORDER = ["개문 후 교체", "도어락 교체", "번호키·출입통제", "열쇠·문고리", "비디오폰·로비폰"]
 
 
@@ -215,6 +215,7 @@ def main() -> int:
     new_cases = replace_block(new_cases, "<!-- CASES_LIST_START -->", "<!-- CASES_LIST_END -->", render_list(cases))
     new_cases = replace_jsonld(new_cases, render_jsonld(cases, full=True))
     new_cases = re.sub(r"시공 기록 \d+건", f"시공 기록 {len(cases)}건", new_cases, count=1)
+    new_cases = re.sub(r"시공사례 \d+건", f"시공사례 {len(cases)}건", new_cases)
 
     changed = []
     if new_index != index:
