@@ -394,8 +394,8 @@
   .brand svg{width:34px;height:34px;flex:0 0 auto}
   .brand .name{font-size:1.18rem}
   .brand .sub{display:block;font-size:.68rem;font-weight:600;color:var(--gold-soft);letter-spacing:.14em;margin-top:-2px;white-space:nowrap}
-  .nav{display:flex;gap:26px;font-size:.94rem;font-weight:600;color:#cdd6e4}
-  .nav a{position:relative;padding:6px 0}
+  .nav{display:flex;gap:20px;font-size:.94rem;font-weight:600;color:#cdd6e4}
+  .nav a{position:relative;padding:6px 0;white-space:nowrap}
   .nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--gold);transition:width .25s}
   .nav a:hover{color:#fff}
   .nav a:hover::after{width:100%}
@@ -708,6 +708,9 @@
   .callbar .sms{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2)}
 
   /* responsive */
+  @media (max-width:1140px){
+    .nav{display:none}
+  }
   @media (max-width:1000px){
     .hero-in{grid-template-columns:1fr;gap:40px;padding:56px 24px 64px}
     .hero-visual{max-width:460px}
