@@ -208,7 +208,7 @@ def main() -> int:
 
     new_index = replace_block(index, "<!-- RECENT_CASES_START -->", "<!-- RECENT_CASES_END -->", render_recent(cases))
     new_index = replace_jsonld(new_index, render_jsonld(cases[:RECENT], full=False))
-    new_index = new_index.replace('<b id="cases-total">127</b>', f'<b id="cases-total">{len(cases)}</b>')
+    new_index = re.sub(r'<b id="cases-total">\d+</b>', f'<b id="cases-total">{len(cases)}</b>', new_index)
 
     new_cases = replace_block(cases_page, "<!-- CASES_STATS_START -->", "<!-- CASES_STATS_END -->", render_stats(cases))
     new_cases = replace_block(new_cases, "<!-- CASES_FILTER_START -->", "<!-- CASES_FILTER_END -->", render_filters(cases))
